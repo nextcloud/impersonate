@@ -152,10 +152,12 @@ class SettingsControllerTest extends TestCase {
 			->with($currentUser)
 			->willReturn(['admin']);
 
-		$this->config->expects($this->once())
+		$this->config->expects($this->exactly(2))
 			->method('getValueString')
-			->with('impersonate', 'authorized', '["admin"]')
-			->willReturnArgument(2);
+			->willReturnMap([
+				['impersonate', 'authorized', '["admin"]', false, '["admin"]'],
+				['impersonate', 'protected', '[]', false, '[]'],
+			]);
 
 		$this->eventDispatcher->expects($this->once())
 			->method('dispatchTyped')
@@ -217,10 +219,12 @@ class SettingsControllerTest extends TestCase {
 			->with($currentUser)
 			->willReturn(['subadmin']);
 
-		$this->config->expects($this->once())
+		$this->config->expects($this->exactly(2))
 			->method('getValueString')
-			->with('impersonate', 'authorized', '["admin"]')
-			->willReturn(json_encode(['admin', 'subadmin']));
+			->willReturnMap([
+				['impersonate', 'authorized', '["admin"]', false, json_encode(['admin', 'subadmin'])],
+				['impersonate', 'protected', '[]', false, '[]'],
+			]);
 
 		$this->eventDispatcher->expects($this->once())
 			->method('dispatchTyped')
