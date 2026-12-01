@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   auto-approve-merge:
-    runs-on: ubuntu-latest-low
+    runs-on: ${{ fromJSON(vars.RUNS_ON_UBUNTU_LATEST_LOW || '"ubuntu-latest-low"') }}
     if: always()
 
     # This is the summary, we just avoid to rename it so that branch protection rules still match
