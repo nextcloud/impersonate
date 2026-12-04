@@ -5,6 +5,8 @@
  */
 /* global OC */
 (function(OC) {
+	var protectedGroups = OCP.InitialState.loadState('impersonate', 'protected', [])
+
 	function impersonate(userId) {
 		var xhr = new XMLHttpRequest()
 		xhr.onreadystatechange = function(data) {
@@ -34,6 +36,12 @@
 		)
 	}
 
+	function isImpersonable(user) {
+		return !(user.groups || []).some(function(group) {
+			return protectedGroups.indexOf(group) !== -1
+		})
+	}
+
 	var registerFunction = function(event, delay) {
 		delay = delay || 0
 		if (OCA.Settings === undefined) {
@@ -47,7 +55,7 @@
 			}
 			setTimeout(function() { registerFunction(event, delay) }, delay)
 		} else {
-			OCA.Settings.UserList.registerAction('icon-user', t('impersonate', 'Impersonate'), impersonateDialog)
+			OCA.Settings.UserList.registerAction('icon-user', t('impersonate', 'Impersonate'), impersonateDialog, isImpersonable)
 		}
 	}
 

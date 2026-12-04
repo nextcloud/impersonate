@@ -21,8 +21,10 @@ class AdminSettings implements ISettings {
 
 	public function getForm(): TemplateResponse {
 		$authorized = $this->config->getValueString(Application::APP_ID, 'authorized', '["admin"]');
+		$protected = $this->config->getValueString(Application::APP_ID, 'protected', '[]');
 		return new TemplateResponse(Application::APP_ID, 'admin_settings', [
 			'authorized' => implode('|', json_decode($authorized, true)),
+			'protected' => implode('|', json_decode($protected, true)),
 		], 'blank');
 	}
 
