@@ -10,5 +10,5 @@ f38dc60cbedf91bfe46d6d954db28185 appstore-build-publish.yml
 6c0a6e9c7ea7e567d30669f96b387e17 pr-feedback.yml
 221cebeb13a95c8091aa717a63990be8 reuse.yml
 7ee5846bbd5ef66c0a119d1f56bcd7fc update-nextcloud-ocp-approve-merge.yml
-99d849e388e8c4e79849d6cef6e9f5e7 update-nextcloud-ocp.yml
+3b926d34635c4641a7f4e0af584f5c4a update-nextcloud-ocp.yml
 3e3f2e8c60b239e731d4ebe4508aca65 release-relay.yml
