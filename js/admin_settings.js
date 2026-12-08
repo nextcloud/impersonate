@@ -15,6 +15,14 @@
 				groups = JSON.stringify(groups)
 				OCP.AppConfig.setValue('impersonate', 'authorized', groups)
 			})
+
+			var $protected = $('#impersonate .protected')
+
+			OC.Settings.setupGroupsSelect($protected)
+			$protected.change(function(event) {
+				var groups = JSON.stringify(event.val || [])
+				OCP.AppConfig.setValue('impersonate', 'protected', groups)
+			})
 		}
 	}
 
