@@ -8,7 +8,6 @@ import { getCurrentUser } from '@nextcloud/auth'
 import { showWarning } from '@nextcloud/dialogs'
 import { t } from '@nextcloud/l10n'
 import { generateUrl } from '@nextcloud/router'
-import logger from './services/logger.ts'
 
 // eslint-disable-next-line  @typescript-eslint/no-explicit-any
 declare const OC: any
@@ -32,21 +31,16 @@ declare const OC: any
 		xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded')
 		xhr.send('requesttoken=' + encodeURIComponent(OC.requestToken))
 	}
-	/**
-	 *
-	 */
-	function modifyLogout(): void {
-		const logoutElement = document.getElementById('logout')
-		if (!logoutElement) {
-			logger.error('Could not locate logout element')
-			return
-		}
-		logoutElement.onclick = (event: PointerEvent): void => {
+	// Delegated in the capture phase: the account menu may render #logout after this
+	// script runs, and preventDefault() must come before its own click handler
+	document.addEventListener('click', (event: MouseEvent): void => {
+		if (event.target instanceof Element && event.target.closest('#logout')) {
 			event.preventDefault()
 			logoutHandler()
 		}
-		document.getElementById('logout')?.setAttribute('href', '#')
+	}, true)
 
+	document.addEventListener('DOMContentLoaded', (): void => {
 		const text = '<a href="' + generateUrl('apps/files') + '">'
 			+ t('impersonate', 'Logged in as {name} ({uid})', { uid: getCurrentUser()?.uid, name: getCurrentUser()?.displayName })
 			+ '</a>'
@@ -58,27 +52,5 @@ declare const OC: any
 				timeout: 0,
 			},
 		)
-	}
-
-	const enableImpersonateLogout = function(event: Event, delay: number): void {
-		if (document.getElementById('logout') === null) {
-			delay = delay * 2
-			if (delay === 0) {
-				delay = 15
-			}
-			if (delay > 500) {
-				logger.error('Could not register impersonate script')
-				return
-			}
-			setTimeout(function() {
-				enableImpersonateLogout(event, delay)
-			}, delay)
-		} else {
-			modifyLogout()
-		}
-	}
-
-	document.addEventListener('DOMContentLoaded', function(e: Event) {
-		enableImpersonateLogout(e, 0)
 	})
 })(OC)
