@@ -5,7 +5,7 @@
  */
 
 import { getCurrentUser } from '@nextcloud/auth'
-import { showWarning } from '@nextcloud/dialogs'
+import { showMessage, showWarning, TOAST_PERMANENT_TIMEOUT } from '@nextcloud/dialogs'
 import { t } from '@nextcloud/l10n'
 import { generateUrl } from '@nextcloud/router'
 
@@ -45,12 +45,6 @@ declare const OC: any
 			+ t('impersonate', 'Logged in as {name} ({uid})', { uid: getCurrentUser()?.uid, name: getCurrentUser()?.displayName })
 			+ '</a>'
 
-		OC.Notification.showHtml(
-			text,
-			{
-				isHTML: true,
-				timeout: 0,
-			},
-		)
+		showMessage(text, { isHTML: true, timeout: TOAST_PERMANENT_TIMEOUT })
 	})
 })(OC)
