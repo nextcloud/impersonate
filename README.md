@@ -39,6 +39,16 @@ Available notification modes are bitwise flags and can be combined together:
 * 2	: Email notification
 * 4	: Entry in the Activity app
 
+## Audit log
+
+When the admin_audit app is enabled, Impersonate writes these entries to the audit log:
+
+| Operation | Logged when |
+| --- | --- |
+| `impersonate.user.impersonated` | A user started impersonating another user |
+| `impersonate.user.impersonation_ended` | An impersonating user switched back to their own account |
+| `impersonate.user.impersonation_denied` | An impersonation attempt was refused, with the reason (`user_not_found`, `not_user_admin`, `not_in_authorized_group`, `protected_user`, `never_logged_in`, `self_impersonation`, `notification_app_disabled`) |
+
 ## Note:
 
 * This app is _not_ compatible with instances that have encryption enabled.

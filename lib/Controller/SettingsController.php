@@ -8,6 +8,7 @@
 
 namespace OCA\Impersonate\Controller;
 
+use OCA\Impersonate\AuditLog\Operation;
 use OCA\Impersonate\Events\BeginImpersonateEvent;
 use OCA\Impersonate\Service\ConfigService;
 use OCP\App\IAppManager;
@@ -66,23 +67,13 @@ class SettingsController extends Controller {
 
 		$impersonatee = $this->userManager->get($userId);
 		if ($impersonatee === null) {
-			return new JSONResponse(
-				[
-					'message' => $this->l->t('User not found'),
-				],
-				Http::STATUS_NOT_FOUND
-			);
+			return $this->deny($impersonator, $userId, 'user_not_found', $this->l->t('User not found'), Http::STATUS_NOT_FOUND);
 		}
 
 		if (!$this->groupManager->isAdmin($impersonator->getUID())
 			&& !$this->groupManager->isDelegatedAdmin($impersonator->getUID())
 			&& !$this->groupManager->getSubAdmin()->isUserAccessible($impersonator, $impersonatee)) {
-			return new JSONResponse(
-				[
-					'message' => $this->l->t('Insufficient permissions to impersonate user'),
-				],
-				Http::STATUS_FORBIDDEN
-			);
+			return $this->deny($impersonator, $userId, 'not_user_admin', $this->l->t('Insufficient permissions to impersonate user'));
 		}
 
 		$authorized = json_decode($this->config->getValueString('impersonate', 'authorized', '["admin"]'));
@@ -90,12 +81,7 @@ class SettingsController extends Controller {
 			$userGroups = $this->groupManager->getUserGroupIds($impersonator);
 
 			if (!array_intersect($userGroups, $authorized)) {
-				return new JSONResponse(
-					[
-						'message' => $this->l->t('Insufficient permissions to impersonate user'),
-					],
-					Http::STATUS_FORBIDDEN
-				);
+				return $this->deny($impersonator, $userId, 'not_in_authorized_group', $this->l->t('Insufficient permissions to impersonate user'));
 			}
 		}
 
@@ -104,42 +90,22 @@ class SettingsController extends Controller {
 			$impersonateeGroups = $this->groupManager->getUserGroupIds($impersonatee);
 
 			if (array_intersect($impersonateeGroups, $protected)) {
-				return new JSONResponse(
-					[
-						'message' => $this->l->t('This user cannot be impersonated'),
-					],
-					Http::STATUS_FORBIDDEN
-				);
+				return $this->deny($impersonator, $userId, 'protected_user', $this->l->t('This user cannot be impersonated'));
 			}
 		}
 
 		if ($impersonatee->getLastLogin() === 0) {
-			return new JSONResponse(
-				[
-					'message' => $this->l->t('Cannot impersonate the user because it was never logged in'),
-				],
-				Http::STATUS_FORBIDDEN
-			);
+			return $this->deny($impersonator, $userId, 'never_logged_in', $this->l->t('Cannot impersonate the user because it was never logged in'));
 		}
 
 		if ($impersonatee->getUID() === $impersonator->getUID()) {
-			return new JSONResponse(
-				[
-					'message' => $this->l->t('Cannot impersonate yourself'),
-				],
-				Http::STATUS_FORBIDDEN
-			);
+			return $this->deny($impersonator, $userId, 'self_impersonation', $this->l->t('Cannot impersonate yourself'));
 		}
 
 		$config = $this->configService->getUserNotificationSetting($this->groupManager->isAdmin($impersonatee->getUID()));
 		if (($config & ConfigService::NOTIFICATION_ACTIVITY) && !$this->appManager->isEnabledForUser('activity', $impersonatee->getUID())
 			|| ($config & ConfigService::NOTIFICATION_PUSH) && !$this->appManager->isEnabledForUser('notifications', $impersonatee->getUID())) {
-			return new JSONResponse(
-				[
-					'message' => $this->l->t('Impersonation cannot proceed if any application specified in the impersonation notifications setting (e.g., \'impersonate.notifications\') is not active.'),
-				],
-				Http::STATUS_FORBIDDEN
-			);
+			return $this->deny($impersonator, $userId, 'notification_app_disabled', $this->l->t('Impersonation cannot proceed if any application specified in the impersonation notifications setting (e.g., \'impersonate.notifications\') is not active.'));
 		}
 
 		$this->logger->warning(
@@ -158,6 +124,21 @@ class SettingsController extends Controller {
 		$this->eventDispatcher->dispatchTyped(new BeginImpersonateEvent($impersonator, $impersonatee));
 
 		$this->userSession->setUser($impersonatee);
+		$this->eventDispatcher->dispatchTyped(Operation::UserImpersonated->event(
+			'User %s impersonated user %s',
+			['impersonatorUid' => $impersonator->getUID(), 'impersonatedUid' => $impersonatee->getUID()],
+		));
 		return new JSONResponse();
+	}
+
+	/**
+	 * Logs the denied impersonation attempt and returns the error response.
+	 */
+	private function deny(IUser $impersonator, string $impersonatedUid, string $reason, string $message, int $status = Http::STATUS_FORBIDDEN): JSONResponse {
+		$this->eventDispatcher->dispatchTyped(Operation::ImpersonationDenied->event(
+			'User %s was denied impersonating user %s: %s',
+			['impersonatorUid' => $impersonator->getUID(), 'impersonatedUid' => $impersonatedUid, 'reason' => $reason],
+		));
+		return new JSONResponse(['message' => $message], $status);
 	}
 }
