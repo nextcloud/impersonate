@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2025 Nextcloud GmbH and Nextcloud contributors
 # SPDX-License-Identifier: MIT
-f38dc60cbedf91bfe46d6d954db28185 appstore-build-publish.yml
+723c8e27a0af5b37fb634ee35e60742e appstore-build-publish.yml
 4c8f561064a4c5401b533ff1999841c7 lint-php-cs.yml
 4cc11b792c378c4bf40c6027616a8913 lint-php.yml
 222cada5dde7fafc9281b1b5316d8ffe phpunit-mysql.yml
