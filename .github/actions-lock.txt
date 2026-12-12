@@ -4,11 +4,11 @@
 4c8f561064a4c5401b533ff1999841c7 lint-php-cs.yml
 4cc11b792c378c4bf40c6027616a8913 lint-php.yml
 222cada5dde7fafc9281b1b5316d8ffe phpunit-mysql.yml
-94102ad2dde380534e763d6d84f083a5 phpunit-oci.yml
+7cf22acab255bf609dc30068bc7a46fb phpunit-oci.yml
 2370309298e391d67233bcd5cff2fa0c phpunit-pgsql.yml
 8354963ed4fb8e953c7487887cf8b839 phpunit-sqlite.yml
-6c0a6e9c7ea7e567d30669f96b387e17 pr-feedback.yml
-221cebeb13a95c8091aa717a63990be8 reuse.yml
+d99ff10947d45daebbba83dec928eea3 pr-feedback.yml
+5e9f2d17ce026870ff3644530d2405f6 reuse.yml
 7ee5846bbd5ef66c0a119d1f56bcd7fc update-nextcloud-ocp-approve-merge.yml
 3b926d34635c4641a7f4e0af584f5c4a update-nextcloud-ocp.yml
 3e3f2e8c60b239e731d4ebe4508aca65 release-relay.yml
