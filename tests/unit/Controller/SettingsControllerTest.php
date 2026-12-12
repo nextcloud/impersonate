@@ -10,6 +10,7 @@ namespace OCA\Impersonate\Tests\Controller;
 
 use OC\Group\Manager;
 use OC\SubAdmin;
+use OCA\Impersonate\AuditLog\Operation;
 use OCA\Impersonate\Controller\SettingsController;
 use OCA\Impersonate\Events\BeginImpersonateEvent;
 use OCA\Impersonate\Listener\BeginImpersonateListener;
@@ -27,6 +28,7 @@ use OCP\ISession;
 use OCP\IUser;
 use OCP\IUserManager;
 use OCP\IUserSession;
+use OCP\Log\Audit\CriticalActionPerformedEvent;
 use PHPUnit\Framework\MockObject\MockObject;
 use Psr\Log\LoggerInterface;
 use Test\TestCase;
@@ -99,6 +101,26 @@ class SettingsControllerTest extends TestCase {
 		);
 	}
 
+	private function expectDenied(string $impersonatorUid, string $impersonatedUid, string $reason): void {
+		$this->eventDispatcher->expects($this->once())
+			->method('dispatchTyped')
+			->willReturnCallback(function (object $event) use ($impersonatorUid, $impersonatedUid, $reason): void {
+				$this->assertAuditEvent(
+					Operation::ImpersonationDenied,
+					'User %s was denied impersonating user %s: %s',
+					['impersonatorUid' => $impersonatorUid, 'impersonatedUid' => $impersonatedUid, 'reason' => $reason],
+					$event,
+				);
+			});
+	}
+
+	private function assertAuditEvent(Operation $operation, string $message, array $parameters, object $event): void {
+		$this->assertInstanceOf(CriticalActionPerformedEvent::class, $event);
+		$this->assertSame($operation->value, $event->getOperation());
+		$this->assertSame($message, $event->getLogMessage());
+		$this->assertSame($parameters, $event->getParameters());
+	}
+
 	public function testImpersonateNotFound() {
 		$user = $this->createMock('OCP\IUser');
 		$user->method('getUID')
@@ -110,8 +132,7 @@ class SettingsControllerTest extends TestCase {
 		$this->userSession->expects($this->never())
 			->method('setUser');
 
-		$this->eventDispatcher->expects($this->never())
-			->method('dispatchTyped');
+		$this->expectDenied('admin', 'notexisting@uid', 'user_not_found');
 
 		$this->assertEquals(
 			new JSONResponse(['message' => 'User not found'], Http::STATUS_NOT_FOUND),
@@ -184,11 +205,15 @@ class SettingsControllerTest extends TestCase {
 				['impersonate', 'protected', '[]', false, '[]'],
 			]);
 
-		$this->eventDispatcher->expects($this->once())
+		$this->eventDispatcher->expects($this->exactly(2))
 			->method('dispatchTyped')
-			->willReturnCallback(function (BeginImpersonateEvent $event) use ($currentUser, $user) {
-				$this->assertSame($currentUser, $event->getImpersonator());
-				$this->assertSame($user, $event->getImpersonatedUser());
+			->willReturnCallback(function (object $event) use ($currentUser, $user) {
+				if ($event instanceof BeginImpersonateEvent) {
+					$this->assertSame($currentUser, $event->getImpersonator());
+					$this->assertSame($user, $event->getImpersonatedUser());
+					return;
+				}
+				$this->assertAuditEvent(Operation::UserImpersonated, 'User %s impersonated user %s', ['impersonatorUid' => 'admin', 'impersonatedUid' => $user->getUID()], $event);
 			});
 
 		$this->assertEquals(
@@ -250,11 +275,15 @@ class SettingsControllerTest extends TestCase {
 				['impersonate', 'protected', '[]', false, '[]'],
 			]);
 
-		$this->eventDispatcher->expects($this->once())
+		$this->eventDispatcher->expects($this->exactly(2))
 			->method('dispatchTyped')
-			->willReturnCallback(function (BeginImpersonateEvent $event) use ($currentUser, $user) {
-				$this->assertSame($currentUser, $event->getImpersonator());
-				$this->assertSame($user, $event->getImpersonatedUser());
+			->willReturnCallback(function (object $event) use ($currentUser, $user) {
+				if ($event instanceof BeginImpersonateEvent) {
+					$this->assertSame($currentUser, $event->getImpersonator());
+					$this->assertSame($user, $event->getImpersonatedUser());
+					return;
+				}
+				$this->assertAuditEvent(Operation::UserImpersonated, 'User %s impersonated user %s', ['impersonatorUid' => 'admin', 'impersonatedUid' => $user->getUID()], $event);
 			});
 
 		$this->assertEquals(
@@ -312,8 +341,7 @@ class SettingsControllerTest extends TestCase {
 			->with('impersonate', 'authorized', '["admin"]')
 			->willReturnArgument(2);
 
-		$this->eventDispatcher->expects($this->never())
-			->method('dispatchTyped');
+		$this->expectDenied('admin', $query, 'not_in_authorized_group');
 
 		$this->assertEquals(
 			new JSONResponse(['message' => 'Insufficient permissions to impersonate user'], Http::STATUS_FORBIDDEN),
@@ -360,8 +388,7 @@ class SettingsControllerTest extends TestCase {
 			->method('setUser')
 			->with($user);
 
-		$this->eventDispatcher->expects($this->never())
-			->method('dispatchTyped');
+		$this->expectDenied('admin', $query, 'not_user_admin');
 
 		$this->assertEquals(
 			new JSONResponse(['message' => 'Insufficient permissions to impersonate user'], Http::STATUS_FORBIDDEN),
@@ -423,8 +450,7 @@ class SettingsControllerTest extends TestCase {
 		$this->userSession->expects($this->never())
 			->method('setUser');
 
-		$this->eventDispatcher->expects($this->never())
-			->method('dispatchTyped');
+		$this->expectDenied('admin', 'username', 'protected_user');
 
 		$this->assertEquals(
 			new JSONResponse(['message' => 'This user cannot be impersonated'], Http::STATUS_FORBIDDEN),
@@ -479,7 +505,7 @@ class SettingsControllerTest extends TestCase {
 			->method('setUser')
 			->with($user);
 
-		$this->eventDispatcher->expects($this->once())
+		$this->eventDispatcher->expects($this->exactly(2))
 			->method('dispatchTyped');
 
 		$this->assertEquals(
@@ -557,12 +583,14 @@ class SettingsControllerTest extends TestCase {
 				['impersonate', 'protected', '[]', false, '[]'],
 			]);
 
-		$this->eventDispatcher->expects($this->once())
+		$this->eventDispatcher->expects($this->exactly(2))
 			->method('dispatchTyped')
-			->willReturnCallback(function (BeginImpersonateEvent $event) use ($currentUser, $user, $beginImpersonateListener) {
-				$this->assertSame($currentUser, $event->getImpersonator());
-				$this->assertSame($user, $event->getImpersonatedUser());
-				$beginImpersonateListener->handle($event);
+			->willReturnCallback(function (object $event) use ($currentUser, $user, $beginImpersonateListener) {
+				if ($event instanceof BeginImpersonateEvent) {
+					$this->assertSame($currentUser, $event->getImpersonator());
+					$this->assertSame($user, $event->getImpersonatedUser());
+					$beginImpersonateListener->handle($event);
+				}
 			});
 
 		$this->notifierService->expects($this->once())
