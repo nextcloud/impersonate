@@ -8,6 +8,7 @@
 
 namespace OCA\Impersonate\Controller;
 
+use OCA\Impersonate\AuditLog\Operation;
 use OCA\Impersonate\Events\EndImpersonateEvent;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http;
@@ -75,6 +76,10 @@ class LogoutController extends Controller {
 			]
 		);
 		$this->session->remove('oldUserId');
+		$this->eventDispatcher->dispatchTyped(Operation::ImpersonationEnded->event(
+			'User %s stopped impersonating user %s',
+			['impersonatorUid' => $impersonator->getUID(), 'impersonatedUid' => $impersonatedUser->getUID()],
+		));
 		return new JSONResponse();
 	}
 }
