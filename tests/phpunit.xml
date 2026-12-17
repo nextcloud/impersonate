@@ -4,13 +4,12 @@
   - SPDX-FileCopyrightText: 2015 ownCloud, Inc.
   - SPDX-License-Identifier: AGPL-3.0-or-later
 -->
-<phpunit bootstrap="unit/bootstrap.php"
-		 verbose="true"
-		 convertDeprecationsToExceptions="true"
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 bootstrap="unit/bootstrap.php"
 		 timeoutForSmallTests="900"
 		 timeoutForMediumTests="900"
 		 timeoutForLargeTests="900"
-		>
+		 xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd">
 	<testsuite name='Nextcloud - Impersonate App Tests'>
 		<directory suffix='Test.php'>.</directory>
 	</testsuite>
