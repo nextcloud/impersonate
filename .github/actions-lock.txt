@@ -10,9 +10,7 @@
 7cf22acab255bf609dc30068bc7a46fb phpunit-oci.yml
 2370309298e391d67233bcd5cff2fa0c phpunit-pgsql.yml
 8354963ed4fb8e953c7487887cf8b839 phpunit-sqlite.yml
-c0309c46b2599b0b071961a28fa3e3e8 pr-feedback.yml
 5e9f2d17ce026870ff3644530d2405f6 reuse.yml
 b80caa55ba1b5c2e290781536246b098 sync-workflow-templates.yml
-7ee5846bbd5ef66c0a119d1f56bcd7fc update-nextcloud-ocp-approve-merge.yml
 3b926d34635c4641a7f4e0af584f5c4a update-nextcloud-ocp.yml
 3e3f2e8c60b239e731d4ebe4508aca65 release-relay.yml
