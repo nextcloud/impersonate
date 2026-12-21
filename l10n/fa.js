@@ -1,17 +1,27 @@
 OC.L10N.register(
     "impersonate",
     {
+    "An administrator ({actor}) accessed your account" : "یک مدیر ({actor}) به حساب شما دسترسی پیدا کرد",
     "User not found" : "کاربر یافت نشد",
     "Insufficient permissions to impersonate user" : "دسترسی کافی برای جعل هویت کاربر وجود ندارد",
+    "This user cannot be impersonated" : "هویت این کاربر را نمی‌توان جعل کرد",
     "Cannot impersonate the user because it was never logged in" : "نمی‌توان هویت کاربر را جعل کرد زیرا هرگز وارد نشده است",
     "Cannot impersonate yourself" : "نمی‌توانید هویت خود را جعل کنید",
+    "Impersonation cannot proceed if any application specified in the impersonation notifications setting (e.g., 'impersonate.notifications') is not active." : "اگر هر یک از برنامه‌های مشخص‌شده در تنظیم اعلان‌های جعل هویت (مثلاً 'impersonate.notifications') فعال نباشد، جعل هویت ادامه نمی‌یابد.",
     "Impersonate" : "جعل هویت",
+    "An administrator ('%1$s') accessed your account on %2$s at %3$s." : "یک مدیر ('%1$s') در %2$s ساعت %3$s به حساب شما دسترسی پیدا کرد.",
+    "An administrator accessed your account" : "یک مدیر به حساب شما دسترسی پیدا کرد",
+    "This action may be necessary as part of platform maintenance. Please contact this administrator if you find this action suspicious or if you would like more information about it." : "این اقدام ممکن است بخشی از نگهداری پلتفرم باشد. اگر این اقدام را مشکوک می‌دانید یا اطلاعات بیشتری درباره آن می‌خواهید، لطفاً با این مدیر تماس بگیرید.",
     "Impersonate other users" : "جعل هویت سایر کاربران",
+    "By installing the impersonate app of your Nextcloud you enable administrators to impersonate other users on the Nextcloud server. This is especially useful for debugging issues reported by users.\n\nTo impersonate a user an administrator has to simply follow the following four steps:\n\n1. Login as administrator to Nextcloud.\n2. Open users administration interface.\n3. Select the impersonate button on the affected user.\n4. Confirm the impersonation.\n\nThe administrator is then logged-in as the user, to switch back to the regular user account they simply have to press the logout button.\n\n**Note:**\n\n- This app is not compatible with instances that have encryption enabled.\n- While impersonate actions are logged note that actions performed impersonated will be logged as the impersonated user.\n- Impersonating a user is only possible after their first login.\n- You can limit which users/groups can use impersonation, and protect groups from being impersonated, in Administration settings > Additional settings." : "با نصب برنامه impersonate در Nextcloud خود، به مدیران امکان می‌دهید هویت سایر کاربران را در سرور Nextcloud جعل کنند. این قابلیت به‌ویژه برای اشکال‌زدایی مشکلاتی که کاربران گزارش می‌کنند مفید است.\n\nبرای جعل هویت یک کاربر، مدیر کافی است چهار مرحله زیر را دنبال کند:\n\n1. به عنوان مدیر وارد Nextcloud شوید.\n2. رابط مدیریت کاربران را باز کنید.\n3. دکمه جعل هویت را روی کاربر مورد نظر انتخاب کنید.\n4. جعل هویت را تأیید کنید.\n\nسپس مدیر به عنوان آن کاربر وارد می‌شود و برای بازگشت به حساب کاربری عادی خود کافی است دکمه خروج را بزند.\n\n**توجه:**\n\n- این برنامه با نمونه‌هایی که رمزگذاری در آن‌ها فعال است سازگار نیست.\n- اگرچه اقدامات جعل هویت ثبت می‌شوند، توجه داشته باشید که اقداماتی که در حالت جعل هویت انجام می‌شوند به نام کاربری که هویتش جعل شده ثبت می‌شوند.\n- جعل هویت یک کاربر فقط پس از اولین ورود او امکان‌پذیر است.\n- می‌توانید در تنظیمات مدیریت > تنظیمات اضافی مشخص کنید کدام کاربران/گروه‌ها می‌توانند از جعل هویت استفاده کنند و گروه‌ها را در برابر جعل هویت محافظت کنید.",
+    "Authorized groups" : "گروه‌های مجاز",
     "These groups will be able to impersonate users they are allowed to administrate. If you remove all groups, every group administrator will be allowed to impersonate." : "این گروه‌ها می‌توانند هویت کاربرانی را که مجاز به مدیریت آن‌ها هستند جعل کنند. اگر همه گروه‌ها را حذف کنید، هر مدیر گروهی مجاز به جعل هویت خواهد بود.",
+    "Protected groups" : "گروه‌های محافظت‌شده",
+    "Members of these groups cannot be impersonated, not even by members of the authorized groups. If you remove all groups, every user can be impersonated." : "هویت اعضای این گروه‌ها قابل جعل نیست، حتی توسط اعضای گروه‌های مجاز. اگر همه گروه‌ها را حذف کنید، هویت هر کاربری قابل جعل خواهد بود.",
     "Could not impersonate user" : "نمی‌توان کاربر را جعل هویت کرد",
     "Impersonate user" : "جعل هویت کاربر",
     "Are you sure you want to impersonate \"{userId}\"?" : "آیا مطمئن هستید که می‌خواهید هویت \"{userId}\" را جعل کنید؟",
     "Could not log out, please try again" : "خروج از سیستم ممکن نیست، لطفاً دوباره تلاش کنید",
-    "Logged in as {name} ({uid})" : "ورود به عنوان {name} ({uid})"
+    "Logged in as {name} ({uid})" : "وارد شده به عنوان {name} ({uid})"
 },
 "nplurals=2; plural=(n > 1);");
