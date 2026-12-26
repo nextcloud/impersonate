@@ -6,3 +6,4 @@ build
 /js/
 /css/
 .php-cs-fixer.cache
+/tests/.phpunit.cache/
