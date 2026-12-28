@@ -1,0 +1,25 @@
+{ "translations": {
+    "An administrator ({actor}) accessed your account" : "ผู้ดูแลระบบ ({actor}) ได้เข้าถึงบัญชีของคุณ",
+    "User not found" : "ไม่พบผู้ใช้",
+    "Insufficient permissions to impersonate user" : "สิทธิ์ไม่เพียงพอที่จะเข้าใช้งานในนามผู้ใช้",
+    "This user cannot be impersonated" : "ไม่สามารถเข้าใช้งานในนามผู้ใช้นี้ได้",
+    "Cannot impersonate the user because it was never logged in" : "ไม่สามารถเข้าใช้งานในนามผู้ใช้นี้ได้ เนื่องจากผู้ใช้ยังไม่เคยเข้าสู่ระบบ",
+    "Cannot impersonate yourself" : "ไม่สามารถเข้าใช้งานในนามของตนเองได้",
+    "Impersonation cannot proceed if any application specified in the impersonation notifications setting (e.g., 'impersonate.notifications') is not active." : "ไม่สามารถเข้าใช้งานในนามผู้ใช้ได้ หากแอปพลิเคชันใดที่ระบุไว้ในการตั้งค่าการแจ้งเตือนการเข้าใช้งานในนามผู้ใช้ (เช่น 'impersonate.notifications') ไม่ได้ทำงานอยู่",
+    "Impersonate" : "เข้าใช้งานในนามผู้ใช้",
+    "An administrator ('%1$s') accessed your account on %2$s at %3$s." : "ผู้ดูแลระบบ ('%1$s') ได้เข้าถึงบัญชีของคุณเมื่อ %2$s เวลา %3$s",
+    "An administrator accessed your account" : "ผู้ดูแลระบบได้เข้าถึงบัญชีของคุณ",
+    "This action may be necessary as part of platform maintenance. Please contact this administrator if you find this action suspicious or if you would like more information about it." : "การดำเนินการนี้อาจจำเป็นสำหรับการบำรุงรักษาแพลตฟอร์ม หากคุณเห็นว่าการดำเนินการนี้น่าสงสัยหรือต้องการข้อมูลเพิ่มเติม โปรดติดต่อผู้ดูแลระบบคนดังกล่าว",
+    "Impersonate other users" : "เข้าใช้งานในนามผู้ใช้อื่น",
+    "By installing the impersonate app of your Nextcloud you enable administrators to impersonate other users on the Nextcloud server. This is especially useful for debugging issues reported by users.\n\nTo impersonate a user an administrator has to simply follow the following four steps:\n\n1. Login as administrator to Nextcloud.\n2. Open users administration interface.\n3. Select the impersonate button on the affected user.\n4. Confirm the impersonation.\n\nThe administrator is then logged-in as the user, to switch back to the regular user account they simply have to press the logout button.\n\n**Note:**\n\n- This app is not compatible with instances that have encryption enabled.\n- While impersonate actions are logged note that actions performed impersonated will be logged as the impersonated user.\n- Impersonating a user is only possible after their first login.\n- You can limit which users/groups can use impersonation, and protect groups from being impersonated, in Administration settings > Additional settings." : "การติดตั้งแอป impersonate ใน Nextcloud ของคุณจะช่วยให้ผู้ดูแลระบบเข้าใช้งานในนามผู้ใช้อื่นบนเซิร์ฟเวอร์ Nextcloud ได้ ซึ่งมีประโยชน์อย่างยิ่งสำหรับการแก้ไขปัญหาที่ผู้ใช้รายงาน\n\nในการเข้าใช้งานในนามผู้ใช้ ผู้ดูแลระบบเพียงทำตามสี่ขั้นตอนต่อไปนี้:\n\n1. เข้าสู่ระบบ Nextcloud ในฐานะผู้ดูแลระบบ\n2. เปิดหน้าการจัดการผู้ใช้\n3. เลือกปุ่มเข้าใช้งานในนามผู้ใช้ของผู้ใช้ที่ต้องการ\n4. ยืนยันการเข้าใช้งาน\n\nจากนั้นผู้ดูแลระบบจะเข้าสู่ระบบในฐานะผู้ใช้คนนั้น หากต้องการกลับไปยังบัญชีปกติ เพียงกดปุ่มออกจากระบบ\n\n**หมายเหตุ:**\n\n- แอปนี้ใช้ร่วมกับอินสแตนซ์ที่เปิดใช้การเข้ารหัสไม่ได้\n- แม้การเข้าใช้งานในนามผู้ใช้จะถูกบันทึกไว้ แต่การดำเนินการระหว่างนั้นจะถูกบันทึกเป็นของผู้ใช้ที่ถูกเข้าใช้งานในนาม\n- เข้าใช้งานในนามผู้ใช้ได้หลังจากผู้ใช้เข้าสู่ระบบครั้งแรกแล้วเท่านั้น\n- คุณสามารถจำกัดว่าผู้ใช้หรือกลุ่มใดใช้คุณสมบัตินี้ได้ และป้องกันกลุ่มไม่ให้ถูกเข้าใช้งานในนาม ได้ที่ การตั้งค่าการดูแลระบบ > การตั้งค่าเพิ่มเติม",
+    "Authorized groups" : "กลุ่มที่ได้รับอนุญาต",
+    "These groups will be able to impersonate users they are allowed to administrate. If you remove all groups, every group administrator will be allowed to impersonate." : "กลุ่มเหล่านี้จะเข้าใช้งานในนามผู้ใช้ที่ตนได้รับอนุญาตให้ดูแลได้ หากคุณนำกลุ่มทั้งหมดออก ผู้ดูแลกลุ่มทุกคนจะได้รับอนุญาตให้เข้าใช้งานในนามผู้ใช้",
+    "Protected groups" : "กลุ่มที่ได้รับการป้องกัน",
+    "Members of these groups cannot be impersonated, not even by members of the authorized groups. If you remove all groups, every user can be impersonated." : "ไม่สามารถเข้าใช้งานในนามสมาชิกของกลุ่มเหล่านี้ได้ แม้แต่สมาชิกของกลุ่มที่ได้รับอนุญาตก็ตาม หากคุณนำกลุ่มทั้งหมดออก จะเข้าใช้งานในนามผู้ใช้ได้ทุกคน",
+    "Could not impersonate user" : "ไม่สามารถเข้าใช้งานในนามผู้ใช้ได้",
+    "Impersonate user" : "เข้าใช้งานในนามผู้ใช้",
+    "Are you sure you want to impersonate \"{userId}\"?" : "คุณแน่ใจหรือไม่ว่าต้องการเข้าใช้งานในนาม \"{userId}\"",
+    "Could not log out, please try again" : "ไม่สามารถออกจากระบบได้ โปรดลองอีกครั้ง",
+    "Logged in as {name} ({uid})" : "เข้าสู่ระบบในชื่อ {name} ({uid})"
+},"pluralForm" :"nplurals=1; plural=0;"
+}
