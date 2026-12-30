@@ -3,7 +3,7 @@
     "User not found" : "Användaren hittades inte",
     "Insufficient permissions to impersonate user" : "Otillräcklig behörighet för att logga in som användaren",
     "This user cannot be impersonated" : "Det går inte att logga in som den här användaren",
-    "Cannot impersonate the user because it was never logged in" : "Det går inte att logga in som användaren eftersom hen aldrig har loggat in",
+    "Cannot impersonate the user because it was never logged in" : "Det går inte att logga in som användaren eftersom kontot aldrig har använts för inloggning",
     "Cannot impersonate yourself" : "Du kan inte logga in som dig själv",
     "Impersonation cannot proceed if any application specified in the impersonation notifications setting (e.g., 'impersonate.notifications') is not active." : "Det går inte att logga in som en annan användare om någon app som anges i aviseringsinställningen för sådana inloggningar (t.ex. ”impersonate.notifications”) inte är aktiv.",
     "Impersonate" : "Logga in som",
@@ -18,7 +18,7 @@
     "Members of these groups cannot be impersonated, not even by members of the authorized groups. If you remove all groups, every user can be impersonated." : "Ingen, inte ens medlemmar i de behöriga grupperna, kan logga in som medlemmar i dessa grupper. Om du tar bort alla grupper kan administratörer logga in som vilken användare som helst.",
     "Could not impersonate user" : "Det gick inte att logga in som användaren",
     "Impersonate user" : "Logga in som användare",
-    "Are you sure you want to impersonate \"{userId}\"?" : "Är du säker på att du vill logga in som ”{userId}”?",
+    "Are you sure you want to impersonate \"{userId}\"?" : "Vill du verkligen logga in som ”{userId}”?",
     "Could not log out, please try again" : "Det gick inte att logga ut. Försök igen",
     "Logged in as {name} ({uid})" : "Inloggad som {name} ({uid})"
 },"pluralForm" :"nplurals=2; plural=(n != 1);"
