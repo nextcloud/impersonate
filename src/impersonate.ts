@@ -5,10 +5,10 @@
  */
 
 import { showConfirmation, showWarning } from '@nextcloud/dialogs'
+import { subscribe } from '@nextcloud/event-bus'
 import { loadState } from '@nextcloud/initial-state'
 import { t } from '@nextcloud/l10n'
 import { generateUrl } from '@nextcloud/router'
-import logger from './services/logger.ts'
 
 // eslint-disable-next-line  @typescript-eslint/no-explicit-any
 declare const OC: any
@@ -67,25 +67,16 @@ interface User {
 		return !user.groups.some((group) => protectedGroups.includes(group))
 	}
 
-	const registerFunction = function(event: Event, delay: number): void {
-		if (OCA.Settings === undefined) {
-			delay = delay * 2
-			if (delay === 0) {
-				delay = 15
-			}
-			if (delay > 500) {
-				logger.error('Could not register impersonate script')
-				return
-			}
-			setTimeout(function() {
-				registerFunction(event, delay)
-			}, delay)
-		} else {
-			OCA.Settings.UserList.registerAction('icon-user', t('impersonate', 'Impersonate'), impersonateDialog, isImpersonable)
-		}
+	/**
+	 * Add the action to the account management
+	 */
+	function registerAction(): void {
+		OCA.Settings.UserList.registerAction('icon-user', t('impersonate', 'Impersonate'), impersonateDialog, isImpersonable)
 	}
 
-	document.addEventListener('DOMContentLoaded', function(e: Event): void {
-		registerFunction(e, 0)
-	})
+	subscribe('settings:user-management:loaded', registerAction)
+	// The account management may have been loaded before this script
+	if (OCA.Settings?.UserList?.registerAction) {
+		registerAction()
+	}
 })(OC)
