@@ -29,15 +29,13 @@ use OCP\IUser;
 use OCP\IUserManager;
 use OCP\IUserSession;
 use OCP\Log\Audit\CriticalActionPerformedEvent;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\MockObject\MockObject;
 use Psr\Log\LoggerInterface;
 use Test\TestCase;
 
-/**
- * Class SettingsControllerTest
- * @group DB
- */
-
+#[Group('DB')]
 class SettingsControllerTest extends TestCase {
 	private string $appName;
 	private IUserManager|MockObject $userManager;
@@ -70,9 +68,9 @@ class SettingsControllerTest extends TestCase {
 		$this->l = $this->createMock(IL10N::class);
 		$this->l->expects($this->any())
 			->method('t')
-			->will($this->returnCallback(function ($text, $parameters = []) {
+			->willReturnCallback(function ($text, $parameters = []) {
 				return vsprintf($text, $parameters);
-			}));
+			});
 		$this->subadmin = $this->createMock(SubAdmin::class);
 		$this->groupManager->expects($this->any())
 			->method('getSubAdmin')
@@ -140,14 +138,14 @@ class SettingsControllerTest extends TestCase {
 		);
 	}
 
-	public function usersProvider(): array {
+	public static function usersProvider(): array {
 		return [
 			['username', 'username'],
 			['UserName', 'username']
 		];
 	}
 
-	public function usersProviderNotifications(): array {
+	public static function usersProviderNotifications(): array {
 		return [
 			['username', 'username', ConfigService::NOTIFICATION_PUSH, 'notifyPush'],
 			['username', 'username', ConfigService::NOTIFICATION_ACTIVITY, 'notifyActivity'],
@@ -156,10 +154,10 @@ class SettingsControllerTest extends TestCase {
 	}
 
 	/**
-	 * @dataProvider usersProvider
 	 * @param $query
 	 * @param $uid
 	 */
+	#[DataProvider('usersProvider')]
 	public function testAdminImpersonate($query, $uid) {
 		$currentUser = $this->createMock(IUser::class);
 		$currentUser->expects($this->any())
@@ -223,10 +221,10 @@ class SettingsControllerTest extends TestCase {
 	}
 
 	/**
-	 * @dataProvider usersProvider
 	 * @param $query
 	 * @param $uid
 	 */
+	#[DataProvider('usersProvider')]
 	public function testSubAdminImpersonate($query, $uid) {
 		$currentUser = $this->createMock(IUser::class);
 		$currentUser->expects($this->any())
@@ -293,10 +291,10 @@ class SettingsControllerTest extends TestCase {
 	}
 
 	/**
-	 * @dataProvider usersProvider
 	 * @param $query
 	 * @param $uid
 	 */
+	#[DataProvider('usersProvider')]
 	public function testSubAdminImpersonateNotAllowed($query, $uid) {
 		$currentUser = $this->createMock(IUser::class);
 		$currentUser->expects($this->any())
@@ -350,10 +348,10 @@ class SettingsControllerTest extends TestCase {
 	}
 
 	/**
-	 * @dataProvider usersProvider
 	 * @param $query
 	 * @param $uid
 	 */
+	#[DataProvider('usersProvider')]
 	public function testSubAdminImpersonateNotAccessible($query, $uid) {
 		$currentUser = $this->createMock(IUser::class);
 		$currentUser->expects($this->any())
@@ -396,7 +394,7 @@ class SettingsControllerTest extends TestCase {
 		);
 	}
 
-	public function protectedGroupsProvider(): array {
+	public static function protectedGroupsProvider(): array {
 		return [
 			[['admin'], ['admin']],
 			[['users', 'management'], ['admin', 'management']],
@@ -404,10 +402,10 @@ class SettingsControllerTest extends TestCase {
 	}
 
 	/**
-	 * @dataProvider protectedGroupsProvider
 	 * @param string[] $userGroups
 	 * @param string[] $protectedGroups
 	 */
+	#[DataProvider('protectedGroupsProvider')]
 	public function testImpersonateProtected($userGroups, $protectedGroups) {
 		$currentUser = $this->createMock(IUser::class);
 		$currentUser->expects($this->any())
@@ -515,10 +513,10 @@ class SettingsControllerTest extends TestCase {
 	}
 
 	/**
-	 * @dataProvider usersProviderNotifications
 	 * @param $query
 	 * @param $uid
 	 */
+	#[DataProvider('usersProviderNotifications')]
 	public function testAdminImpersonateNotify($query, $uid, $configValue, $notifierMethod) {
 
 		$beginImpersonateListener = new BeginImpersonateListener(
