@@ -10,5 +10,5 @@ b621c873118a42169de75356912e9621 phpunit-oci.yml
 c0309c46b2599b0b071961a28fa3e3e8 pr-feedback.yml
 5e9f2d17ce026870ff3644530d2405f6 reuse.yml
 7ee5846bbd5ef66c0a119d1f56bcd7fc update-nextcloud-ocp-approve-merge.yml
-96ff5f59dd2566b52a1c8b073441d09f update-nextcloud-ocp.yml
-3e3f2e8c60b239e731d4ebe4508aca65 release-relay.yml
+f49fadcc0705a0f1a0ddd5335f8f1484 update-nextcloud-ocp.yml
+7ba4e6b584196dc093441c7a7c86d13c release-relay.yml
